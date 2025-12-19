@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Consultation, Manufecture, <br>Design & Marketing</h1>
+        <p>Helping clients buy, sell, and design properties smarter.</p>
+    </div>
+
+    <div class="hero-form">
+        <h3>Get a Free Consultation</h3>
+        <form method="post">
+            {% csrf_token %}
+            <input name="full_name" placeholder="Full Name">
+            <input name="email" placeholder="Email Address">
+            <input name="mobile" placeholder="Mobile Number">
+            <input name="city" placeholder="City">
+            <button name="contact_submit">Get Quick Quote</button>
+        </form>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+    <h2>Why Choose Us?</h2>
+    <div class="why-grid">
+        <div class="why-card">
+            <h3>Potential ROI</h3>
+            <p>Maximize your property investment returns.</p>
+        </div>
+        <div class="why-card">
+            <h3>Design</h3>
+            <p>Modern, clean & professional design.</p>
+        </div>
+        <div class="why-card">
+            <h3>Marketing</h3>
+            <p>Powerful marketing strategies.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+    <div class="about-container">
+
+        <div class="about-text">
+            <h2>About RealTrust</h2>
+            <p class="about-lead">
+                We are a modern real-estate & consulting firm focused on delivering
+                high-quality design, marketing, and consultation services.
+            </p>
+
+            <p>
+                With years of experience in property consulting, architectural design,
+                and digital marketing, we help clients make smarter decisions that
+                maximize value and long-term growth.
+            </p>
+
+            <ul class="about-points">
+                <li>✔ Trusted by 500+ happy clients</li>
+                <li>✔ Professional & transparent process</li>
+                <li>✔ Result-driven marketing strategies</li>
+                <li>✔ End-to-end consultation & design</li>
+            </ul>
+        </div>
+
+        <div class="about-images">
+            <img src="https://images.squarespace-cdn.com/content/v1/65ffc279e271df64daf138d6/835d8e16-f6eb-41c1-852e-367d7e2ffce8/dubai-downtown-skyline-united-arab-emirates-or-ua-2023-11-27-05-30-19-utc.jpg" class="img-main">
+            <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716" class="img-float">
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects">
+    <h2>Our Projects</h2>
+    <div class="project-grid">
+        {% for p in projects %}
+        <div class="project-card">
+            <img src="{{ p.image.url }}">
+            <h4>{{ p.name }}</h4>
+            <p>{{ p.description }}</p>
+            <button>Read More</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients">
+    <h2>Happy Clients</h2>
+    <div class="client-grid">
+        {% for c in clients %}
+        <div class="client-card">
+            <img src="{{ c.image.url }}">
+            <p>{{ c.description }}</p>
+            <h4>{{ c.name }}</h4>
+            <small>{{ c.designation }}</small>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Subscribe Newsletter</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input name="newsletter_email" placeholder="Enter your email">
+        <button name="newsletter_submit">Subscribe</button>
+    </form>
+</section>
+<section class="why reveal">
+<section class="about reveal-left">
+<section class="projects reveal">
+<div class="project-card reveal">
+<div class="client-card reveal-right">
+{% endblock %}
